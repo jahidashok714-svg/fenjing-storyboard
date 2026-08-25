@@ -69,6 +69,14 @@ fenjing-storyboard/
 - [ai-storyboard-director-v5.2](https://github.com/62656456/ai-storyboard-director-v5.2) — 入口/出口状态连贯性链
 - [Micro-Drama-Skills](https://github.com/zhaihao118/Micro-Drama-Skills) — 素材引用工程范本
 
+> 以上项目各有其开源协议，本仓库未复制其代码或文档原文，仅在方法论层面（字段设计、流程顺序、平台行为知识）受其启发，并以自己的表述重新实现。感谢原作者们的公开分享。
+
+## 声明
+
+- 本项目为个人开源作品，与即梦/Seedance、可灵/Kling、Sora、Veo 及各平台官方**无关联、非官方**，平台名称仅用于描述兼容性
+- 案例剧情（沈让×周野）为完全原创虚构，与任何真实人物、作品无关
+- 使用本 skill 生成的视频内容请遵守各平台的内容规范与当地法律
+
 ## License
 
 MIT
