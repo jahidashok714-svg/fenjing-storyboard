@@ -69,6 +69,11 @@ fenjing-storyboard/
 - [ai-storyboard-director-v5.2](https://github.com/62656456/ai-storyboard-director-v5.2) — 入口/出口状态连贯性链
 - [Micro-Drama-Skills](https://github.com/zhaihao118/Micro-Drama-Skills) — 素材引用工程范本
 
+另有两组方法论借鉴（非仓库，公开出版物/泄露文档，同样只借鉴思想未复制表达）：
+
+- Walter Murch《In the Blink of an Eye》— 冲突裁决的牺牲顺序（拆镜原则 10）、信息完成即切（自检 15 查）；调研存档见 `references/research/murch/`
+- 《How To Succeed In MrBeast Production》泄露内部手册（2024-09，公开可检索）— 第一镜法则（拆镜原则 9）与划走检查（自检 16/17 查）的注意力思维源流；调研存档见 `references/research/mrbeast/`（手册原文不随仓库分发，仅存引用与来源链接）
+
 > 以上项目各有其开源协议，本仓库未复制其代码或文档原文，仅在方法论层面（字段设计、流程顺序、平台行为知识）受其启发，并以自己的表述重新实现。感谢原作者们的公开分享。
 
 ## 声明
