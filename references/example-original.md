@@ -42,7 +42,7 @@
 | 2 | 3s | 近景 | 缓推·过肩 | 镜头越过沈让（左）肩拍周野：他抬眼直视，语气平静得反常，把信封递向沈让 | 周野(音频1)：{那三百万，是给二十个人发的工资。} | 图6/图3/音频1 |
 | 3 | 2s | 特写 | 固定·侧脸 | 沈让侧脸轮廓，伸手动作僵在半空，眉头紧锁 | 音效：风声掠过 | 图1/图4 |
 | 4 | 3s | 中景 | 缓拉 | 周野平静陈述，镜头缓慢后拉带出身后黄昏天际线 | 周野(音频1)：{大股东半年前就把账抽空了，你不知道？} | 图6/图2/音频1 |
-| 5 | 3s | 大特写 | 缓推 | 沈让（正面）瞳孔微震，握怀表的手缓缓垂下，愤怒被错愕接管 | 无台词，风声渐强又骤停 | 图1/图4 |
+| 5 | 3s | 近景 | 缓推 | 沈让正面，瞳孔微震，握怀表的手缓缓垂下，愤怒被错愕接管 | 无台词，风声渐强又骤停 | 图1/图4 |
 | 6 | 4s | 全景 | 升镜头 | 镜头缓缓升起俯瞰：周野（右）平静等待，沈让（左）僵立原地，两人隔着一段距离 | BGM 弦乐低音渐起 | 图1/图6/图2/图3 |
 
 ## 一致性块【保持一致】
@@ -59,11 +59,13 @@
 |---|---|
 | 六镜而非四镜 | 三句台词 + 反杀节奏 + 反应镜头不可省（镜3/镜5 是沈让"愤怒→错愕"的视觉证据，删了情绪转变就没拍出来） |
 | 镜1 双人近景开场 | 连续剧情必须先重申站位关系（观众+AI 平台都需要锚点） |
-| 镜2 反杀给周野特写 | 平静语气 + 爆炸性信息的第一落点，特写+递信封的动作是本场戏剧支点 |
+| 镜2 反杀给周野过肩近景 | 平静语气 + 爆炸性信息的第一落点，近景+递信封的动作是本场戏剧支点——不急着花特写额度 |
 | 镜3/镜5 无台词反应镜头 | "说-看交替"：信息抛出后必须给接收方反应，沈让的转变是本场主角弧光 |
-| 镜4 与镜2 同为特写但动作不同 | 同景别靠描述差异化（递信封 vs 原地陈述），避免 AI 生成同质画面 |
+| 镜3 全场唯一特写 | 特写配额纪律：一场 ≤1/3 且互不相邻、大特写禁用——唯一额度给"伸手僵在半空"的侧脸，信息量最大（旧版镜2/镜4 双特写连用+镜5 大特写已按新规则重拆） |
+| 镜4 与镜2 同主体但景别差两档 | 中景缓拉 vs 近景过肩缓推，景别+运镜双差异，避免 AI 生成同质画面 |
+| 镜5 用近景缓推替代旧版大特写 | 情绪最强点靠"缓推+瞳孔描述"承载强调，不必动用大特写 |
 | 镜6 回到开场构图 | 首尾构图呼应但权力关系反转——质问的人哑口无言，形成场的闭环 |
-| 全场只有镜5 缓推 | 多镜头 AI 视频运镜宁少勿多，唯一一次推留给情绪最强点（愤怒被错愕接管） |
+| 全场固定机位 3/6=50% | 贴配额上限；移动镜头（缓推×2/缓拉/升）分散在不同镜位 |
 
 ## 产出二：即梦导出全文
 
@@ -95,10 +97,10 @@
 【事件脚本】
 镜头一(0.0s-3.0s)|黄昏，双人近景，固定机位平视，前景虚化的天台栏杆：延续上一场，沈让逼近半步，周野背靠栏杆不躲。沈让 图片1 使用 音频2 说: {你还有什么要解释的？账上少了三百万——}
 镜头二(3.0s-6.0s)|黄昏，近景，过肩缓推，镜头越过沈让肩拍周野：周野抬眼直视沈让，语气平静得反常，把信封递向沈让。周野 图片6 使用 音频1 说: {那三百万，是给二十个人发的工资。}
-镜头三(6.0s-9.0s)|黄昏，特写，固定机位拍沈让侧脸：沈让伸手动作僵在半空，怒气卡住，眉头从紧锁到松动。
-镜头四(9.0s-12.0s)|黄昏，特写，镜头缓慢后拉带出周野身后黄昏天际线：周野保持平静，像陈述一件沈让早该知道的事。周野 图片6 使用 音频1 说: {大股东半年前就把账抽空了，你不知道？}
-镜头五(12.0s-15.0s)|黄昏，大特写，镜头缓慢推近：沈让瞳孔微震，握怀表的手缓缓垂下，愤怒被错愕接管。
-镜头六(15.0s-18.0s)|黄昏，全景，镜头缓缓升起俯瞰：周野平静等待，沈让僵立原地，两人隔着一段距离。
+镜头三(6.0s-8.0s)|黄昏，特写，固定机位拍沈让侧脸：沈让伸手动作僵在半空，怒气卡住，眉头从紧锁到松动。
+镜头四(8.0s-11.0s)|黄昏，中景，镜头缓慢后拉带出周野身后黄昏天际线：周野保持平静，像陈述一件沈让早该知道的事。周野 图片6 使用 音频1 说: {大股东半年前就把账抽空了，你不知道？}
+镜头五(11.0s-14.0s)|黄昏，近景，镜头缓慢推近：沈让瞳孔微震，握怀表的手缓缓垂下，愤怒被错愕接管。
+镜头六(14.0s-18.0s)|黄昏，全景，镜头缓缓升起俯瞰：周野平静等待，沈让僵立原地，两人隔着一段距离。
 
 【保持一致】
 保持沈让、周野的身份与服装、信封与怀表的位置与归属、天台空间布局、周野背靠栏杆的站位、以及说话人与音频的对应关系稳定。
@@ -110,11 +112,11 @@
 Format: 9:16 vertical, cinematic drama, golden-hour rooftop backlight, city skyline.
 
 Shot 1 ([3s]): Medium two-shot, eye-level static. 沈让 steps half a stride closer, pocket watch clenched in hand; 周野 stands with his back against the railing, envelope in hand, not retreating. Dialogue: "你还有什么要解释的？账上少了三百万——" (沈让, voice ref: 音频2). Camera: static.
-Shot 2 ([3s]): Close-up on 周野. He lifts his eyes to meet 沈让's, unnervingly calm, extending the envelope toward him. Dialogue: "那三百万，是给二十个人发的工资。" (周野, voice ref: 音频1). Camera: static.
-Shot 3 ([3s]): Medium close-up on 沈让, his reaching hand frozen mid-air, anger stuck, brow loosening from a frown. Ambient: rooftop wind, distant traffic. Camera: static.
-Shot 4 ([3s]): Close-up on 周野, still composed, stating what 沈让 should have known all along. Dialogue: "大股东半年前就把账抽空了，你不知道？" (周野, voice ref: 音频1). Camera: static.
-Shot 5 ([3s]): Close-up on 沈让, slow push in as his pupils tremble, the watch-hand slowly dropping — shock taking over anger. Camera: slow push in.
-Shot 6 ([3s]): Medium two-shot mirroring Shot 1 but with reversed power: 周野 calmly waiting, 沈让 frozen, unable to answer. Camera: static.
+Shot 2 ([3s]): Medium close-up on 周野 over 沈让's shoulder, slow push in. He lifts his eyes to meet 沈让's, unnervingly calm, extending the envelope toward him. Dialogue: "那三百万，是给二十个人发的工资。" (周野, voice ref: 音频1). Camera: slow push in.
+Shot 3 ([2s]): Close-up on 沈让's side profile, his reaching hand frozen mid-air, anger stuck, brow loosening from a frown. Ambient: rooftop wind. Camera: static.
+Shot 4 ([3s]): Medium shot on 周野, camera slowly pulling back to reveal the sunset skyline behind him, still composed, stating what 沈让 should have known all along. Dialogue: "大股东半年前就把账抽空了，你不知道？" (周野, voice ref: 音频1). Camera: slow pull back.
+Shot 5 ([3s]): Medium close-up on 沈让, slow push in as his pupils tremble, the watch-hand slowly dropping — shock taking over anger. Camera: slow push in.
+Shot 6 ([4s]): Full shot, camera slowly rising to overlook the rooftop: 周野 calmly waiting, 沈让 frozen, unable to answer, a gap between them. Camera: crane up.
 
 Audio: rooftop wind + distant city hum, low string BGM fading in from Shot 6. Dialogue lines must sync to speaker, no voice swap.
 Consistency: 沈让's appearance locked to 图片1 (white shirt, rolled sleeves, pocket watch in hand throughout); 周野 locked to 图片6 (dark jacket, back against railing, one envelope in hand at all times); speaker-voice mapping fixed.
