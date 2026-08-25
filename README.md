@@ -1,4 +1,4 @@
-﻿# 分镜 Fenjing-Storyboard
+# 分镜 Fenjing-Storyboard
 
 > 把剧本/小说/剧情梗概拆解成专业分镜脚本——镜号、景别、运镜、台词、时长、素材映射齐全，**拆一次，全平台通用**。
 
@@ -48,7 +48,7 @@ fenjing-storyboard/
 ├── references/
 │   ├── camera-language.md                  # 镜头语言词典（景别/运镜/对话模板/四维编码）
 │   ├── platform-formats.md                 # 平台导出格式（即梦/可灵/Sora/Veo/JSON+坑库）
-│   └── example-muxin-linwang.md            # 金标准案例（六镜拆解+双平台导出全文）
+│   └── example-original.md                # 金标准案例（六镜拆解+双平台导出全文）
 ├── LICENSE
 └── README.md
 ```
