@@ -72,6 +72,7 @@ Audio: ambient <环境声> + <BGM 风格>. Dialogue lines must sync to speaker.
 3. 中文台词**不翻译**，保留原文（可灵支持中文口型）；描述性文字用英文
 4. 尾部统一写 Audio 行
 5. 竖屏项目在开头加一行 `Format: 9:16 vertical, cinematic`
+6. 每镜画面描述按 §八槽位序填充（景别+角度 → 光线 → 动作 → 情绪对 → 质感 → 器材锚点，Camera 行只是把槽位 1 的运镜部分单列）；风格/负面词引 §九词典
 
 ## 三、Sora / Veo 英文提示词
 
@@ -93,6 +94,7 @@ Audio: [环境声 + BGM + 对白说明]. Consistency: [角色A wears X throughou
 2. 台词保留中文原文，括注 `(keep original language)`
 3. 一致性块译成 `Consistency:` 尾行——Sora/Veo 无参考素材系统，靠文字锁定一致性
 4. 每镜描述 40-80 词，具体、视觉化，避免抽象形容词
+5. 每镜描述按 §八槽位序填充（景别+角度 → 时间/地点 → 光线 → 动作 → 情绪对 → 质感 → 器材锚点），风格/负面词引 §九词典，负面词挂尾行
 
 ## 四、通用 JSON（程序化处理 / 自建管线）
 
@@ -137,6 +139,7 @@ Audio: [环境声 + BGM + 对白说明]. Consistency: [角色A wears X throughou
 | 可灵 / Kling | Kling Multi-Shot 英文串 |
 | Sora / Veo / 英文平台 | Sora 时间轴英文 |
 | JSON / 程序 / 管线 / 表格数据 | 通用 JSON |
+| **英文明细单镜 prompt（跨平台通用）/ 怎么不像 AI / 反 AI 感** | **PJ 骨架槽位（§八）+ 反 AI 感词典（§九）填充** |
 | 没说平台 | 先交通用分镜表（Markdown），问一句要不要导出、导去哪 |
 
 ## 六、平台差异与坑（导出前必读）
@@ -171,3 +174,56 @@ Audio: [环境声 + BGM + 对白说明]. Consistency: [角色A wears X throughou
 - CHARACTER 段每次带完整外观描述（服装/发型/状态），不省略——平台不会跨镜记住角色
 - 全 prompt 控制在 1500 字内，超长指令遵循度下降
 - 敏感词先扫描后提交（可灵零容忍，即梦直接拒）
+
+## 八、PJ 骨架槽位（跨平台公因式，源流：PJ Ace 蒸馏）
+
+> 源流：AI 广告导演 PJ Ace（Genre.ai，100M+ 播放 AI 广告）的「一个骨架换变量」工作流。他手工做的事与本仓库「通用表→导出器」同构：骨架槽位 = 跨平台公因式，各导出器 = 平台特化形。调研存档：references/research/pjace/00-synthesis.md
+
+**槽位顺序（英文明细单镜 prompt 内定死）**：相机信息在前，动作描述在后——"camera information like lens types and lighting cues **before** the description of the action"（PJ 原话）。AI 对先入 prompt 的元素遵循度更高。**作用域**：本序约束英文单镜/英文导出器（§二可灵/§三 Sora 的每镜描述行）；中文平台导出器（§一七段式/§七八段 SOP）以其平台实测结构为准，不套此序。
+
+```
+[景别+角度] → [时间/地点] → [光线] → [主体+动作] → [感官细节] → [双词情绪对] → [质感短语] → [器材锚点]
+```
+
+| 槽位 | 填什么 | 实例（PJ 原文） |
+|---|---|---|
+| 景别+角度 | 景别词 + 角度/机位 | An cinematic wide shot / Extreme Close-up / Medium Shot on A and B |
+| 时间/地点 | 一句话环境 | at night on a rocky coastal cliff |
+| 光线 | 光源+方向+色温 | pale blue backlighting from the North Sea moonlight / Flat frontal fill lighting, no fill light, near-darkness |
+| 主体+动作 | 谁+干什么+表情；**有台词直接嵌进动作流**（见下） | a Viking family... a mother shares bread as the father sharpens a blade |
+| 感官细节 | 温度/触感/声音等物理细节 | the warmth of the flames cutting through the night chill |
+| 双词情绪对 | **两个具体词，禁抽象** | raw and familial / composed and tense / earthy and human |
+| 质感短语 | filmed with 开头 | filmed with wind texture and torch flicker / practical firelight and soft ambiance |
+| 器材锚点 | 真实器材/胶片名词收尾 | arri master prime lens, film grain, 70mm IMAX / ARRI Alexa Mini, Kodak Vision3 250D |
+
+**台词写法**（嵌在「主体+动作」槽内）：`She speaks (melancholic, slightly trembling voice): "台词原文 (keep original language)"`——括号给语气/表演方向，中文台词不翻译（同 §三规则 2）。台词走画外音时标注 `voiceover (off-camera):`，规避 on-camera 口型破绽（§九镜头层规避）。
+
+**英文导出三挂点**：①时长——镜首挂 `[3s]` 或走时间轴（分镜表时长列直取）；②一致性——纯文生平台（Sora）尾行挂 `Consistency:` 逐项锁（同 §三规则 3），有参考图平台的槽位按下述密度自适应留白；③负面——挂反向框/尾行（见 §九挂载说明）。
+
+**填充密度自适应**（PJ 两阶段的演化）：参考图系统成熟的平台（即梦多参考、Seedance 2.0 图生视频）文字退到"只说图像说不出的"——运镜/动作/台词，其余槽位留白让参考图扛；纯文生平台（Sora、无参考模式）槽位填满。骨架槽位不变，密度随平台参考系统能力浮动。
+
+**LLM 批产口径**（导出多镜时的工序）：把通用分镜表 + 本槽位表喂给 LLM，一次生成 5-10 镜的 prompt，人工只审槽位错位（台词进错槽、光线漏填）。这是 PJ 工作流（shot list → 骨架 → ChatGPT 批产）的仓库化形态。
+
+**JSON 时间轴骨架的特殊用途**（PJ 唯一用例）：物件逐段自组装类运动事件 + 音效逐段同步时，JSON 骨架（`camera_setup / key_elements / timeline[action+audio] / negative_prompts`）比散文 prompt 稳——但仅限此场景，常态导出用通用 JSON（§四）即可。
+
+## 九、反 AI 感词典（导出器风格/负面段直接引用）
+
+> 源流：PJ Ace 蒸馏。跨 12 个月、3 代模型（Midjourney→Veo 3→Seedance 2.0）验证存活的反 slop 手法。教科书上没有的一手经验。
+
+**正面质感词**（写进 STYLE/质感槽）：
+- 手持感：`Handheld camera` / `camera shake` / `whip pans`——"mimics a real cameraman running through a village, which tricks the brain into forgetting the content is AI-generated"（PJ 原话）
+- 皮肤质感：`Natural skin with subsurface scattering, visible imperfections — pores, fine lines, uneven skin tone`
+- 质感参照用**真实电影**锚定：`like a behind-the-scenes wardrobe test photo from a Robert Eggers or Andrei Tarkovsky film — grounded, tactile, lived-in`（禁抽象形容词如 cinematic quality、stunning）
+- 分辨率陷阱：`use 2k — it keeps the film grain and 4k is too smooth`——过度清晰杀电影感（图生视频参考图同理）
+
+**负面词组**（写进 negative prompt / Veo 反向框，注意 Veo 只认名词短语；均为 MORK 篇 TECHNICAL BLOCK 原词）：
+```
+CGI look, plastic skin, airbrushing, digital smoothing
+```
+
+**负面词挂载与平台适配**：Veo 挂反向框、Sora 挂 Consistency 尾行（名词短语，见 §六 Veo 坑条目）；可灵并入镜尾备注行；**即梦/中文平台无负面框——转正面表达**：`no plastic skin` → `natural skin with visible pores, subsurface scattering`（§九正面词直接顶上）。
+
+**镜头层规避**（拆镜时执行，非导出时；细则归 SKILL.md 踩坑区，此处只留索引）：
+- **on-camera 口型是最大 AI 破绽**（"no speaking lines on camera → much easier to avoid the telltale AI look"，IM8 篇）→ 台词镜给近景/特写（踩坑区"台词口型"）；能靠画外音/背身规避的优先规避（写法见 §八台词写法）
+- **对话留呼吸**（dialogue crowded → slop 表演，MORK 篇）→ 同踩坑区"台词密度即表演质量"，不重复
+- **情绪禁抽象词**——用双词情绪对（raw and familial），不用 emotional、touching 一类空词

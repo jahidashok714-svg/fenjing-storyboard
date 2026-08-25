@@ -13,7 +13,8 @@ AI 视频平台（即梦/Seedance、可灵/Kling、Sora、Veo）各自提示词�
 
 - ✅ **专业分镜字段**：镜号、时长、景别、运镜、画面内容、台词、参考素材映射
 - ✅ **跨平台导出**：即梦七段式结构化提示词 / 可灵 Multi-Shot / Sora·Veo 英文 / 通用 JSON
-- ✅ **镜头语言体系**：景别功能表、运镜情绪表、对话戏四大拆镜模板、运镜变化规则、四维相机编码
+- ✅ **镜头语言体系**：景别功能表、运镜情绪表、对话戏四大拆镜模板、运镜变化规则、四维相机编码、竖屏 9:16 规则（景别降档/上下纵深排列/UI 安全区）
+- ✅ **短剧节奏规则包**：四层反转频率表、集尾卡点（断集场末镜停在悬念缺口最大处）、单集秒级结构、全剧位置节奏预设
 - ✅ **一致性协议**：角色服装/道具数量位置/场景布局/站位/说话人-音频对应全锁定
 - ✅ **连续剧情支持**："延续上一场"自动锚定前情状态，镜间入口/出口状态衔接
 - ✅ **平台坑库**：可灵违禁词零容忍、Veo 反向框只认名词短语、豆包时长锁档等实测经验
@@ -48,9 +49,10 @@ AI 视频平台（即梦/Seedance、可灵/Kling、Sora、Veo）各自提示词�
 
 ```
 fenjing-storyboard/
-├── SKILL.md                                # 主技能文件（工作流+拆镜原则+分镜表规范）
+├── SKILL.md                                # 主技能文件（工作流+拆镜原则11条+分镜表规范+自检19查）
 ├── references/
-│   ├── camera-language.md                  # 镜头语言词典（景别/运镜/对话模板/四维编码）
+│   ├── camera-language.md                  # 镜头语言词典（景别/运镜/对话模板/四维编码/竖屏9:16规则§十）
+│   ├── duanju-rules.md                     # 短剧节奏规则包（四层反转频率/集尾卡点/全剧位置预设）
 │   ├── platform-formats.md                 # 平台导出格式（即梦/可灵/Sora/Veo/JSON+坑库）
 │   └── example-original.md                # 金标准案例（六镜拆解+双平台导出全文）
 ├── LICENSE
@@ -69,10 +71,12 @@ fenjing-storyboard/
 - [ai-storyboard-director-v5.2](https://github.com/62656456/ai-storyboard-director-v5.2) — 入口/出口状态连贯性链
 - [Micro-Drama-Skills](https://github.com/zhaihao118/Micro-Drama-Skills) — 素材引用工程范本
 
-另有两组方法论借鉴（非仓库，公开出版物/泄露文档，同样只借鉴思想未复制表达）：
+另有四组方法论借鉴（非仓库，公开出版物/泄露文档/公开 newsletter/行业方法论，同样只借鉴思想未复制表达）：
 
 - Walter Murch《In the Blink of an Eye》— 冲突裁决的牺牲顺序（拆镜原则 10）、信息完成即切（自检 15 查）；调研存档见 `references/research/murch/`
-- 《How To Succeed In MrBeast Production》泄露内部手册（2024-09，公开可检索）— 第一镜法则（拆镜原则 9）与划走检查（自检 16/17 查）的注意力思维源流；调研存档见 `references/research/mrbeast/`（手册原文不随仓库分发，仅存引用与来源链接）
+- 《How To Succeed In MrBeast Production》泄露内部手册（2024-09，公开可检索）— 第一镜法则（拆镜原则 9）与划走检查（自检 17/18 查）的注意力思维源流；调研存档见 `references/research/mrbeast/`（手册原文不随仓库分发，仅存引用与来源链接）
+- PJ Ace（Genre.ai 创始人，AI 广告导演）公开 newsletter《PJ's Newsletter - AI Filmmaking》— 骨架槽位与反 AI 感词典（platform-formats.md §八/§九）、摄影师三问（SKILL.md Step 2）、生成失败改设计（踩坑区）；调研存档见 `references/research/pjace/`
+- 中国短剧行业方法论主题蒸馏（2026-08，26 篇来源交叉验证：剧本超市/冯元良实训课/澎湃·听花岛专访/人民网《视听》/新闻与写作/四味毒叔等）— 集尾卡点（拆镜原则 11/自检 19 查）、四层反转频率表、竖屏 9:16 规则（camera-language.md §十）；调研存档见 `references/research/duanju/`（含综合报告 00-synthesis.md；投流/变现内容按边界全部排除）
 
 > 以上项目各有其开源协议，本仓库未复制其代码或文档原文，仅在方法论层面（字段设计、流程顺序、平台行为知识）受其启发，并以自己的表述重新实现。感谢原作者们的公开分享。
 
