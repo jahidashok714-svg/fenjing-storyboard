@@ -1,0 +1,70 @@
+﻿# 分镜 Fenjing-Storyboard
+
+> 把剧本/小说/剧情梗概拆解成专业分镜脚本——镜号、景别、运镜、台词、时长、素材映射齐全，**拆一次，全平台通用**。
+
+## 解决什么问题
+
+AI 视频平台（即梦/Seedance、可灵/Kling、Sora、Veo）各自提示词格式不同，手工拆分镜费时费力、格式还各不相同。这个 skill 用「**中间格式 + 平台导出器**」架构解决：
+
+1. 先把剧情拆成一张平台无关的**通用分镜表**（镜号/时长/景别/运镜/画面/台词/素材映射 + 一致性块）
+2. 再按目标平台**一键导出**对应格式
+
+## 核心特性
+
+- ✅ **专业分镜字段**：镜号、时长、景别、运镜、画面内容、台词、参考素材映射
+- ✅ **跨平台导出**：即梦七段式结构化提示词 / 可灵 Multi-Shot / Sora·Veo 英文 / 通用 JSON
+- ✅ **镜头语言体系**：景别功能表、运镜情绪表、对话戏四大拆镜模板、运镜变化规则、四维相机编码
+- ✅ **一致性协议**：角色服装/道具数量位置/场景布局/站位/说话人-音频对应全锁定
+- ✅ **连续剧情支持**："延续上一场"自动锚定前情状态，镜间入口/出口状态衔接
+- ✅ **平台坑库**：可灵违禁词零容忍、Veo 反向框只认名词短语、豆包时长锁档等实测经验
+
+## 快速开始
+
+把整个 `fenjing-storyboard/` 目录复制到你的 skills 目录：
+
+```bash
+# Claude Code
+~/.claude/skills/fenjing-storyboard/
+
+# DeepSeek Harness (DSH) 等其他 Agent
+# 同样放到对应 skills 目录即可
+```
+
+然后直接说：
+
+```
+拆分镜：天台黄昏场，沈让质问合伙人周野账上少了三百万，周野平静
+说出真相：那笔钱是给团队发的工资。素材：图片1沈让、图片2天台、图片6周野、
+音频1周野声线、音频2沈让声线。台词：……
+```
+
+再说「导出即梦 / 导出可灵」即得对应平台提示词。
+
+## 文件结构
+
+```
+fenjing-storyboard/
+├── SKILL.md                                # 主技能文件（工作流+拆镜原则+分镜表规范）
+├── references/
+│   ├── camera-language.md                  # 镜头语言词典（景别/运镜/对话模板/四维编码）
+│   ├── platform-formats.md                 # 平台导出格式（即梦/可灵/Sora/Veo/JSON+坑库）
+│   └── example-muxin-linwang.md            # 金标准案例（六镜拆解+双平台导出全文）
+├── LICENSE
+└── README.md
+```
+
+## 调研背书
+
+本 skill 的架构与内容模块吸收自 GitHub 上实测验证的开源方案（2026-08 调研，193 个相关仓库横向对比）：
+
+- [storyboard-artist](https://github.com/mwddmmde12-del/storyboard-artist) — 分镜表字段基线
+- [seedance-prompt-skill](https://github.com/songguoxs/seedance-prompt-skill)（⭐2.7k）— @多模态引用语法
+- [seedance2.0-prompt-skill](https://github.com/MapleShaw/seedance2.0-prompt-skill) — 相机四维编码
+- [ai-shortfilm-prompts](https://github.com/jnMetaCode/ai-shortfilm-prompts) — 平台差异知识表
+- [OnlyShot](https://github.com/A-cat-with-carrots/OnlyShot) — 即梦 8 段 SOP、敏感词预检
+- [ai-storyboard-director-v5.2](https://github.com/62656456/ai-storyboard-director-v5.2) — 入口/出口状态连贯性链
+- [Micro-Drama-Skills](https://github.com/zhaihao118/Micro-Drama-Skills) — 素材引用工程范本
+
+## License
+
+MIT
